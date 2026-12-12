@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | KITSW, Kodada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html#home" class="brand" aria-label="KITSW, Kodada Home">
+                <img src="kitsw_logo.jpg" alt="KITSW Logo" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">KITSW, Kodada</span>
+                    <span class="brand-subtitle">Student Portal</span>
+                </div>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Dashboard Navigation">
+                <ul class="nav-list">
+                    <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                    <li><a href="#attendance" class="nav-link">Attendance</a></li>
+                    <li><a href="#schedule" class="nav-link">Timetable</a></li>
+                    <li><a href="#notices" class="nav-link">Notices</a></li>
+                    <li><a href="#task-portal" class="nav-link">TASK Skills</a></li>
+                    <li><button type="button" id="sign-out-btn" class="nav-link nav-login-link">Sign Out</button></li>
+                </ul>
+                <div class="partner-badge" title="TASK - Telangana Academy for Skill and Knowledge">
+                    <img src="task.jpg" alt="TASK - Telangana Academy for Skill and Knowledge" class="partner-logo">
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="dashboard-hero">
+            <div class="container dashboard-hero-inner">
+                <div>
+                    <span class="student-pill" id="student-id-badge">Student ID: Loading...</span>
+                    <h1 id="student-greeting">Welcome back, Student</h1>
+                    <p>Review your semester attendance, daily class timetable, examination updates, and TASK employability progress from one place.</p>
+                </div>
+
+                <div class="dashboard-actions">
+                    <a href="index.html#academics" class="btn btn-outline-light">Campus Portal</a>
+                    <button type="button" id="hero-sign-out-btn" class="btn btn-secondary">Sign Out</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="stats-grid" aria-label="Academic Overview">
+                    <article class="stat-card">
+                        <span class="stat-label">Overall Attendance</span>
+                        <strong class="stat-value">88%</strong>
+                        <span class="stat-meta">Above 75% minimum requirement</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Current CGPA</span>
+                        <strong class="stat-value">8.64</strong>
+                        <span class="stat-meta">Semester V &middot; B.Tech</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Credits Earned</span>
+                        <strong class="stat-value">104 / 160</strong>
+                        <span class="stat-meta">20 credits enrolled this term</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">TASK Modules</span>
+                        <strong class="stat-value">4 / 6</strong>
+                        <span class="stat-meta">Placement readiness active</span>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article id="attendance" class="panel-card">
+                        <div class="panel-header">
+                            <h2>Subject Attendance</h2>
+                            <span class="section-tag">Sem V</span>
+                        </div>
+
+                        <ul class="attendance-list">
+                            <li>
+                                <div class="attendance-row">
+                                    <span>Data Structures &amp; Algorithms</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Data Structures & Algorithms attendance">
+                                    <div class="progress-fill" style="width: 92%;"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attendance-row">
+                                    <span>Database Management Systems</span>
+                                    <span>86%</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Database Management Systems attendance">
+                                    <div class="progress-fill" style="width: 86%;"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attendance-row">
+                                    <span>Operating Systems</span>
+                                    <span>89%</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="89" aria-valuemin="0" aria-valuemax="100" aria-label="Operating Systems attendance">
+                                    <div class="progress-fill" style="width: 89%;"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attendance-row">
+                                    <span>Computer Networks</span>
+                                    <span>84%</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Computer Networks attendance">
+                                    <div class="progress-fill" style="width: 84%;"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attendance-row">
+                                    <span>Software Engineering Lab</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Software Engineering Lab attendance">
+                                    <div class="progress-fill" style="width: 90%;"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article id="schedule" class="panel-card">
+                        <div class="panel-header">
+                            <h2>Today's Schedule</h2>
+                            <span class="section-tag">Saturday</span>
+                        </div>
+
+                        <ul class="schedule-list">
+                            <li>
+                                <span class="schedule-time">09:30 AM</span>
+                                <div>
+                                    <h3>Data Structures &amp; Algorithms</h3>
+                                    <p>Lecture Hall 204 &middot; Prof. R. Srinivas</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="schedule-time">10:30 AM</span>
+                                <div>
+                                    <h3>Database Management Systems</h3>
+                                    <p>Lecture Hall 204 &middot; Dr. K. Madhavi</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="schedule-time">11:45 AM</span>
+                                <div>
+                                    <h3>Software Engineering Lab</h3>
+                                    <p>CS Lab 2 &middot; Practical Session</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="schedule-time">02:00 PM</span>
+                                <div>
+                                    <h3>TASK Aptitude &amp; Coding Bootcamp</h3>
+                                    <p>Seminar Hall &middot; Placement Cell</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article id="notices" class="panel-card">
+                        <div class="panel-header">
+                            <h2>Campus &amp; Exam Notices</h2>
+                            <span class="section-tag">Updates</span>
+                        </div>
+
+                        <ul class="notice-list">
+                            <li>
+                                <h3>Mid-Semester Examination Timetable Released</h3>
+                                <p>Internal assessments begin next Monday. Verify your subject codes and room allocations at the Examination Cell notice board.</p>
+                            </li>
+                            <li>
+                                <h3>Mini-Project Abstract Submission</h3>
+                                <p>Submit signed project synopsis documents to your faculty mentor before 4:00 PM on Friday.</p>
+                            </li>
+                            <li>
+                                <h3>Campus Placement Mock Interview Drive</h3>
+                                <p>Pre-final and final-year students enrolled in TASK modules can register for technical mock panels this week.</p>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article id="task-portal" class="panel-card">
+                        <div class="panel-header">
+                            <h2>TASK Skill &amp; Placement Track</h2>
+                            <span class="section-tag">TASK Partner</span>
+                        </div>
+
+                        <p class="task-copy">
+                            Your Telangana Academy for Skill and Knowledge (TASK) training profile is active for this semester. Complete the remaining modules to unlock upcoming campus recruitment drives.
+                        </p>
+
+                        <div class="task-badges">
+                            <span class="task-chip">Quantitative Aptitude &middot; Done</span>
+                            <span class="task-chip">Python &amp; Problem Solving &middot; Done</span>
+                            <span class="task-chip">SQL &amp; Data Modeling &middot; Done</span>
+                            <span class="task-chip">Soft Skills &amp; GD &middot; Done</span>
+                            <span class="task-chip">Full-Stack Web Sprint &middot; In Progress</span>
+                            <span class="task-chip">Mock Technical Interviews &middot; Upcoming</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="kitsw_logo.jpg" alt="KITSW Logo" class="footer-logo">
+                <div>
+                    <p class="footer-title">KITSW, Kodada</p>
+                    <p class="footer-note">&copy; All rights are reserved KITSW, Kodad, 2026</p>
+                </div>
+            </div>
+            <ul class="footer-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About us</a></li>
+                <li><a href="index.html#admissions">Admissions</a></li>
+                <li><a href="index.html#academics">Academics</a></li>
+                <li><a href="index.html#placements">Placements</a></li>
+                <li><a href="index.html#student-login">Student Login</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const queryId = (params.get("student") || "").trim();
+            let storedId = "";
+
+            try {
+                storedId = (sessionStorage.getItem("kitswStudentId") || "").trim();
+                if (queryId && !storedId) {
+                    sessionStorage.setItem("kitswStudentId", queryId);
+                    storedId = queryId;
+                }
+            } catch (e) {
+                /* Ignore storage errors on restricted origins */
+            }
+
+            const activeStudentId = queryId || storedId;
+            if (!activeStudentId) {
+                window.location.replace("index.html#student-login");
+                return;
+            }
+
+            const idBadge = document.querySelector("#student-id-badge");
+            const greeting = document.querySelector("#student-greeting");
+
+            function formatDisplayName(identifier) {
+                if (identifier.includes("@")) {
+                    const localPart = identifier.split("@")[0].replace(/[._-]+/g, " ").trim();
+                    if (localPart) {
+                        return localPart.replace(/\b\w/g, function (ch) {
+                            return ch.toUpperCase();
+                        });
+                    }
+                }
+                return identifier;
+            }
+
+            if (idBadge) {
+                idBadge.textContent = "Student ID: " + activeStudentId;
+            }
+
+            if (greeting) {
+                greeting.textContent = "Welcome back, " + formatDisplayName(activeStudentId);
+            }
+
+            function handleSignOut() {
+                try {
+                    sessionStorage.removeItem("kitswStudentId");
+                } catch (e) {
+                    /* Ignore storage errors */
+                }
+                window.location.href = "index.html#student-login";
+            }
+
+            const signOutBtn = document.querySelector("#sign-out-btn");
+            const heroSignOutBtn = document.querySelector("#hero-sign-out-btn");
+
+            if (signOutBtn) {
+                signOutBtn.addEventListener("click", handleSignOut);
+            }
+
+            if (heroSignOutBtn) {
+                heroSignOutBtn.addEventListener("click", handleSignOut);
+            }
+
+            const toggle = document.querySelector(".nav-toggle");
+            const nav = document.querySelector("#primary-nav");
+            const links = document.querySelectorAll(".nav-link");
+
+            if (toggle && nav) {
+                toggle.addEventListener("click", function () {
+                    const isOpen = nav.classList.toggle("is-open");
+                    toggle.classList.toggle("is-open", isOpen);
+                    toggle.setAttribute("aria-expanded", String(isOpen));
+                });
+
+                links.forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        if (link.tagName === "A") {
+                            links.forEach(function (item) {
+                                if (item.tagName === "A") {
+                                    item.classList.remove("active");
+                                }
+                            });
+                            link.classList.add("active");
+                        }
+                        nav.classList.remove("is-open");
+                        toggle.classList.remove("is-open");
+                        toggle.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
